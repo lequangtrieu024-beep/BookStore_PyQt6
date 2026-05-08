@@ -1,0 +1,712 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>919</width>
+    <height>627</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>MainWindow</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">/* ===== MAIN WINDOW ===== */
+QMainWindow {
+    background-color: #f5f6fa;
+}
+
+/* ===== TITLE ===== */
+QLabel {
+    color: #2c3e50;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+/* ===== TAB WIDGET ===== */
+QTabWidget::pane {
+    border: 1px solid #dcdde1;
+    background: white;
+    border-radius: 8px;
+}
+
+QTabBar::tab {
+    background: #ecf0f1;
+    padding: 10px 20px;
+    margin-right: 2px;
+    border-top-left-radius: 6px;
+    border-top-right-radius: 6px;
+    color: #2c3e50;
+    font-weight: bold;
+}
+
+QTabBar::tab:selected {
+    background: #3498db;
+    color: white;
+}
+
+/* ===== INPUT (QLineEdit, QSpinBox) ===== */
+QLineEdit, QSpinBox, QDoubleSpinBox {
+    border: 1px solid #bdc3c7;
+    border-radius: 6px;
+    padding: 6px;
+    background: white;
+    font-size: 12px;
+}
+
+QLineEdit:focus, QSpinBox:focus, QDoubleSpinBox:focus {
+    border: 2px solid #3498db;
+}
+
+/* ===== TABLE ===== */
+QTableWidget {
+    background-color: white;
+    border: 1px solid #dcdde1;
+    gridline-color: #ecf0f1;
+    font-size: 12px;
+}
+
+QHeaderView::section {
+    background-color: #3498db;
+    color: white;
+    padding: 6px;
+    border: none;
+    font-weight: bold;
+}
+
+/* ===== BUTTON ===== */
+QPushButton {
+    background-color: #3498db;
+    color: white;
+    border-radius: 6px;
+    padding: 8px 14px;
+    font-weight: bold;
+}
+
+QPushButton:hover {
+    background-color: #2980b9;
+}
+
+QPushButton:pressed {
+    background-color: #1c5980;
+}
+
+/* Button nguy hiểm (DELETE) */
+QPushButton#btnDelete {
+    background-color: #e74c3c;
+}
+
+QPushButton#btnDelete:hover {
+    background-color: #c0392b;
+}
+
+/* ===== LOGOUT BUTTON ===== */
+QPushButton#btnLogout {
+    background-color: #2ecc71;
+}
+
+QPushButton#btnLogout:hover {
+    background-color: #27ae60;
+}</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <widget class="QLabel" name="label">
+    <property name="geometry">
+     <rect>
+      <x>250</x>
+      <y>10</y>
+      <width>281</width>
+      <height>41</height>
+     </rect>
+    </property>
+    <property name="font">
+     <font>
+      <pointsize>-1</pointsize>
+      <weight>75</weight>
+      <bold>true</bold>
+     </font>
+    </property>
+    <property name="text">
+     <string>QUẢN LÝ HỆ THỐNG</string>
+    </property>
+   </widget>
+   <widget class="QTabWidget" name="tabWidget">
+    <property name="geometry">
+     <rect>
+      <x>0</x>
+      <y>40</y>
+      <width>921</width>
+      <height>521</height>
+     </rect>
+    </property>
+    <property name="currentIndex">
+     <number>4</number>
+    </property>
+    <widget class="QWidget" name="tab">
+     <attribute name="title">
+      <string>Quản lý truyện</string>
+     </attribute>
+     <widget class="QLineEdit" name="txtSearchBook">
+      <property name="geometry">
+       <rect>
+        <x>670</x>
+        <y>1</y>
+        <width>241</width>
+        <height>31</height>
+       </rect>
+      </property>
+     </widget>
+     <widget class="QTableWidget" name="tableBooks">
+      <property name="geometry">
+       <rect>
+        <x>0</x>
+        <y>40</y>
+        <width>901</width>
+        <height>341</height>
+       </rect>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="btnAddBook">
+      <property name="geometry">
+       <rect>
+        <x>40</x>
+        <y>440</y>
+        <width>93</width>
+        <height>28</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>ADD</string>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="btnUpdateBook">
+      <property name="geometry">
+       <rect>
+        <x>230</x>
+        <y>440</y>
+        <width>93</width>
+        <height>28</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>UPDATE</string>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="btnDeleteBook">
+      <property name="geometry">
+       <rect>
+        <x>430</x>
+        <y>440</y>
+        <width>93</width>
+        <height>28</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>DELETE</string>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="btnSearchBook">
+      <property name="geometry">
+       <rect>
+        <x>620</x>
+        <y>440</y>
+        <width>93</width>
+        <height>28</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>SEARCH</string>
+      </property>
+     </widget>
+     <widget class="QLineEdit" name="txtBookName">
+      <property name="geometry">
+       <rect>
+        <x>10</x>
+        <y>1</y>
+        <width>111</width>
+        <height>31</height>
+       </rect>
+      </property>
+     </widget>
+     <widget class="QLineEdit" name="txtAuthor">
+      <property name="geometry">
+       <rect>
+        <x>150</x>
+        <y>1</y>
+        <width>131</width>
+        <height>31</height>
+       </rect>
+      </property>
+     </widget>
+     <widget class="QLineEdit" name="txtCategory">
+      <property name="geometry">
+       <rect>
+        <x>320</x>
+        <y>1</y>
+        <width>121</width>
+        <height>31</height>
+       </rect>
+      </property>
+     </widget>
+     <widget class="QDoubleSpinBox" name="spinPriceSale">
+      <property name="geometry">
+       <rect>
+        <x>111</x>
+        <y>390</y>
+        <width>111</width>
+        <height>31</height>
+       </rect>
+      </property>
+      <property name="maximum">
+       <double>10000000000000.000000000000000</double>
+      </property>
+     </widget>
+     <widget class="QDoubleSpinBox" name="spinPriceRent">
+      <property name="geometry">
+       <rect>
+        <x>321</x>
+        <y>390</y>
+        <width>111</width>
+        <height>31</height>
+       </rect>
+      </property>
+      <property name="maximum">
+       <double>10000000000000.000000000000000</double>
+      </property>
+     </widget>
+     <widget class="QSpinBox" name="spinStock">
+      <property name="geometry">
+       <rect>
+        <x>501</x>
+        <y>390</y>
+        <width>131</width>
+        <height>31</height>
+       </rect>
+      </property>
+      <property name="maximum">
+       <number>200</number>
+      </property>
+     </widget>
+     <widget class="QLineEdit" name="txtPublisher">
+      <property name="geometry">
+       <rect>
+        <x>482</x>
+        <y>1</y>
+        <width>131</width>
+        <height>31</height>
+       </rect>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="btnLogout">
+      <property name="geometry">
+       <rect>
+        <x>700</x>
+        <y>390</y>
+        <width>93</width>
+        <height>28</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>LOGOUT</string>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="btnLoadDetail">
+      <property name="geometry">
+       <rect>
+        <x>780</x>
+        <y>440</y>
+        <width>93</width>
+        <height>28</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>LOAD</string>
+      </property>
+     </widget>
+    </widget>
+    <widget class="QWidget" name="tab_2">
+     <attribute name="title">
+      <string>QUẢN LÝ KHÁCH</string>
+     </attribute>
+     <widget class="QPushButton" name="btnDeleteCustomer">
+      <property name="geometry">
+       <rect>
+        <x>240</x>
+        <y>440</y>
+        <width>121</width>
+        <height>28</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>DELETE</string>
+      </property>
+     </widget>
+     <widget class="QTableWidget" name="tableCustomers">
+      <property name="geometry">
+       <rect>
+        <x>0</x>
+        <y>40</y>
+        <width>911</width>
+        <height>381</height>
+       </rect>
+      </property>
+      <column>
+       <property name="text">
+        <string>HỌ TÊN</string>
+       </property>
+      </column>
+      <column>
+       <property name="text">
+        <string>SĐT</string>
+       </property>
+      </column>
+      <column>
+       <property name="text">
+        <string>EMAIL</string>
+       </property>
+      </column>
+      <column>
+       <property name="text">
+        <string>ĐỊA CHỈ</string>
+       </property>
+      </column>
+     </widget>
+     <widget class="QLineEdit" name="txtSearchCustomer">
+      <property name="geometry">
+       <rect>
+        <x>642</x>
+        <y>10</y>
+        <width>251</width>
+        <height>22</height>
+       </rect>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="btnViewHistory">
+      <property name="geometry">
+       <rect>
+        <x>60</x>
+        <y>440</y>
+        <width>93</width>
+        <height>28</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>HISTORY</string>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="btnUpdateCustomer">
+      <property name="geometry">
+       <rect>
+        <x>470</x>
+        <y>440</y>
+        <width>93</width>
+        <height>28</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>UPDATE</string>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="btnSearchCustomer">
+      <property name="geometry">
+       <rect>
+        <x>770</x>
+        <y>440</y>
+        <width>93</width>
+        <height>28</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>SEARCH</string>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="btnViewLoad">
+      <property name="geometry">
+       <rect>
+        <x>620</x>
+        <y>440</y>
+        <width>93</width>
+        <height>28</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>Load</string>
+      </property>
+     </widget>
+    </widget>
+    <widget class="QWidget" name="tab_3">
+     <attribute name="title">
+      <string>QUẢN LÝ NHÂN VIÊN</string>
+     </attribute>
+     <widget class="QPushButton" name="btnAddStaff">
+      <property name="geometry">
+       <rect>
+        <x>180</x>
+        <y>420</y>
+        <width>93</width>
+        <height>28</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>ADD</string>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="btnLockStaff">
+      <property name="geometry">
+       <rect>
+        <x>410</x>
+        <y>420</y>
+        <width>93</width>
+        <height>28</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>LOCKSTAFF</string>
+      </property>
+     </widget>
+     <widget class="QTableWidget" name="tableStaff">
+      <property name="geometry">
+       <rect>
+        <x>0</x>
+        <y>0</y>
+        <width>911</width>
+        <height>401</height>
+       </rect>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="btnDeleteStaff">
+      <property name="geometry">
+       <rect>
+        <x>630</x>
+        <y>420</y>
+        <width>93</width>
+        <height>28</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>DELETE</string>
+      </property>
+     </widget>
+    </widget>
+    <widget class="QWidget" name="tab_4">
+     <attribute name="title">
+      <string>THỐNG KÊ</string>
+     </attribute>
+     <widget class="QPushButton" name="btnLoadRevenue">
+      <property name="geometry">
+       <rect>
+        <x>320</x>
+        <y>410</y>
+        <width>121</width>
+        <height>28</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>PushButton</string>
+      </property>
+     </widget>
+     <widget class="QTableWidget" name="tableRevenue">
+      <property name="geometry">
+       <rect>
+        <x>0</x>
+        <y>0</y>
+        <width>911</width>
+        <height>391</height>
+       </rect>
+      </property>
+     </widget>
+    </widget>
+    <widget class="QWidget" name="tab_5">
+     <attribute name="title">
+      <string>Giảm Giá</string>
+     </attribute>
+     <widget class="QTabWidget" name="tabWidget_2">
+      <property name="geometry">
+       <rect>
+        <x>0</x>
+        <y>0</y>
+        <width>911</width>
+        <height>501</height>
+       </rect>
+      </property>
+      <property name="currentIndex">
+       <number>0</number>
+      </property>
+      <widget class="QWidget" name="tabPromotions">
+       <attribute name="title">
+        <string>Khuyến mãi</string>
+       </attribute>
+       <widget class="QTableWidget" name="tablePromotions">
+        <property name="geometry">
+         <rect>
+          <x>0</x>
+          <y>50</y>
+          <width>911</width>
+          <height>251</height>
+         </rect>
+        </property>
+        <column>
+         <property name="text">
+          <string>Mã</string>
+         </property>
+        </column>
+        <column>
+         <property name="text">
+          <string>Loại</string>
+         </property>
+        </column>
+        <column>
+         <property name="text">
+          <string>Giá Trị</string>
+         </property>
+        </column>
+        <column>
+         <property name="text">
+          <string>Đơn tối thiểu</string>
+         </property>
+        </column>
+        <column>
+         <property name="text">
+          <string>Hết Hạn</string>
+         </property>
+        </column>
+        <column>
+         <property name="text">
+          <string>Giới Hạn</string>
+         </property>
+        </column>
+       </widget>
+       <widget class="QLineEdit" name="txtCode">
+        <property name="geometry">
+         <rect>
+          <x>80</x>
+          <y>1</y>
+          <width>181</width>
+          <height>41</height>
+         </rect>
+        </property>
+       </widget>
+       <widget class="QPushButton" name="btnDeletePromo">
+        <property name="geometry">
+         <rect>
+          <x>650</x>
+          <y>330</y>
+          <width>111</width>
+          <height>41</height>
+         </rect>
+        </property>
+        <property name="text">
+         <string>Xóa</string>
+        </property>
+       </widget>
+       <widget class="QPushButton" name="btnAddPromo">
+        <property name="geometry">
+         <rect>
+          <x>480</x>
+          <y>330</y>
+          <width>111</width>
+          <height>41</height>
+         </rect>
+        </property>
+        <property name="text">
+         <string>Thêm </string>
+        </property>
+       </widget>
+       <widget class="QComboBox" name="comboType">
+        <property name="geometry">
+         <rect>
+          <x>10</x>
+          <y>330</y>
+          <width>131</width>
+          <height>31</height>
+         </rect>
+        </property>
+        <item>
+         <property name="text">
+          <string>PERCENT</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>FIXED</string>
+         </property>
+        </item>
+       </widget>
+       <widget class="QDoubleSpinBox" name="spinValue">
+        <property name="geometry">
+         <rect>
+          <x>10</x>
+          <y>371</y>
+          <width>131</width>
+          <height>31</height>
+         </rect>
+        </property>
+        <property name="maximum">
+         <double>1000000.000000000000000</double>
+        </property>
+       </widget>
+       <widget class="QDoubleSpinBox" name="spinMinOrder">
+        <property name="geometry">
+         <rect>
+          <x>10</x>
+          <y>411</y>
+          <width>131</width>
+          <height>31</height>
+         </rect>
+        </property>
+        <property name="maximum">
+         <double>10000000.000000000000000</double>
+        </property>
+       </widget>
+       <widget class="QDateEdit" name="dateExpiry">
+        <property name="geometry">
+         <rect>
+          <x>170</x>
+          <y>330</y>
+          <width>161</width>
+          <height>31</height>
+         </rect>
+        </property>
+        <property name="displayFormat">
+         <string>dd/MM/yyyy</string>
+        </property>
+        <property name="calendarPopup">
+         <bool>true</bool>
+        </property>
+       </widget>
+       <widget class="QSpinBox" name="spinLimit">
+        <property name="geometry">
+         <rect>
+          <x>170</x>
+          <y>371</y>
+          <width>161</width>
+          <height>31</height>
+         </rect>
+        </property>
+        <property name="maximum">
+         <number>10000</number>
+        </property>
+       </widget>
+      </widget>
+     </widget>
+    </widget>
+   </widget>
+  </widget>
+  <widget class="QMenuBar" name="menubar">
+   <property name="geometry">
+    <rect>
+     <x>0</x>
+     <y>0</y>
+     <width>919</width>
+     <height>26</height>
+    </rect>
+   </property>
+  </widget>
+  <widget class="QStatusBar" name="statusbar"/>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

@@ -1,0 +1,26 @@
+from models.user_model import UserModel
+
+class LoginController:
+    def __init__(self, db):
+        self.user_model = UserModel(db)
+        self.db = db 
+
+    def login(self, username, password):
+
+        cursor = self.db.conn.cursor()
+
+        cursor.execute("""
+            SELECT * FROM users
+            WHERE username = ? AND password = ?
+        """, (username, self.db.hash_password(password)))
+
+        user = cursor.fetchone()
+
+        if not user:
+            return None, "Sai tài khoản hoặc mật khẩu"
+
+        # 🔥 CHECK KHÓA TÀI KHOẢN
+        if user["is_locked"] == 1:
+            return None, "Tài khoản đã bị khóa"
+
+        return user, "Đăng nhập thành công"
