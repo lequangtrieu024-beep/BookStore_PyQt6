@@ -12,7 +12,7 @@ from PyQt6 import QtCore, QtGui, QtWidgets
 class Ui_MainWindow(object):
     def setupUi(self, MainWindow):
         MainWindow.setObjectName("MainWindow")
-        MainWindow.resize(793, 616)
+        MainWindow.resize(877, 657)
         self.centralwidget = QtWidgets.QWidget(parent=MainWindow)
         self.centralwidget.setObjectName("centralwidget")
         self.label = QtWidgets.QLabel(parent=self.centralwidget)
@@ -24,67 +24,118 @@ class Ui_MainWindow(object):
         self.label.setFont(font)
         self.label.setObjectName("label")
         self.CustomerWindow = QtWidgets.QTabWidget(parent=self.centralwidget)
-        self.CustomerWindow.setGeometry(QtCore.QRect(10, 40, 781, 531))
+        self.CustomerWindow.setGeometry(QtCore.QRect(20, 50, 821, 541))
         self.CustomerWindow.setStyleSheet("self.setStyleSheet\n"
+"/* ================= GLOBAL ================= */\n"
 "QMainWindow {\n"
-"    background-color: #f4f6f9;\n"
+"    background-color: #f1f5f9;\n"
+"    font-family: Segoe UI;\n"
 "}\n"
 "\n"
+"/* ================= SIDEBAR ================= */\n"
 "QWidget#sidebar {\n"
-"    background-color: #1e293b;\n"
-"}\n"
-"\n"
-"QPushButton {\n"
-"    background-color: transparent;\n"
-"    color: black;\n"
-"    padding: 10px;\n"
-"    border-radius: 8px;\n"
-"    text-align: left;\n"
-"}\n"
-"\n"
-"QPushButton:hover {\n"
-"    background-color: #334155;\n"
-"}\n"
-"\n"
-"QPushButton:pressed {\n"
 "    background-color: #0f172a;\n"
 "}\n"
 "\n"
-"QLabel {\n"
+"/* ================= BUTTON ================= */\n"
+"QPushButton {\n"
+"    background-color: #2563eb;\n"
+"    color: white;\n"
+"    padding: 8px 12px;\n"
+"    border-radius: 8px;\n"
+"    font-size: 13px;\n"
+"}\n"
+"\n"
+"QPushButton:hover {\n"
+"    background-color: #1d4ed8;\n"
+"}\n"
+"\n"
+"QPushButton:pressed {\n"
+"    background-color: #1e40af;\n"
+"}\n"
+"/* Button chính (nếu muốn nổi bật) */\n"
+"QPushButton#primaryButton {\n"
+"    background-color: #2563eb;\n"
 "    color: white;\n"
 "    font-weight: bold;\n"
 "}\n"
 "\n"
-"QTableWidget {\n"
-"    background-color: white;\n"
-"    border-radius: 10px;\n"
-"    gridline-color: #e5e7eb;\n"
+"QPushButton#primaryButton:hover {\n"
+"    background-color: #1d4ed8;\n"
 "}\n"
 "\n"
-"QLineEdit {\n"
-"    padding: 8px;\n"
-"    border: 1px solid #ccc;\n"
-"    border-radius: 8px;\n"
-"}\n"
+"/* ================= LABEL ================= */\n"
 "QLabel {\n"
+"    color: #1e293b;\n"
+"    font-size: 14px;\n"
+"}\n"
+"\n"
+"QLabel#titleLabel {\n"
 "    font-size: 22px;\n"
 "    font-weight: bold;\n"
-"    color: #1e293b;\n"
+"    color: #0f172a;\n"
 "}\n"
 "\n"
+"QLabel#sidebarLabel {\n"
+"    color: white;\n"
+"    font-weight: bold;\n"
+"}\n"
+"\n"
+"/* ================= INPUT ================= */\n"
+"QLineEdit {\n"
+"    padding: 8px;\n"
+"    border: 1px solid #cbd5e1;\n"
+"    border-radius: 10px;\n"
+"    background: white;\n"
+"}\n"
+"\n"
+"QLineEdit:focus {\n"
+"    border: 1px solid #2563eb;\n"
+"}\n"
+"\n"
+"/* ================= TABLE ================= */\n"
+"QTableWidget {\n"
+"    background-color: white;\n"
+"    border-radius: 12px;\n"
+"    gridline-color: #e2e8f0;\n"
+"    border: none;\n"
+"    selection-background-color: #dbeafe;\n"
+"    selection-color: #0f172a;\n"
+"}\n"
+"\n"
+"QHeaderView::section {\n"
+"    background-color: #f8fafc;\n"
+"    padding: 8px;\n"
+"    border: none;\n"
+"    font-weight: bold;\n"
+"    color: #334155;\n"
+"}\n"
+"\n"
+"/* hover dòng */\n"
+"QTableWidget::item:hover {\n"
+"    background-color: #f1f5f9;\n"
+"}\n"
+"\n"
+"/* ================= TAB ================= */\n"
 "QTabWidget::pane {\n"
 "    border: none;\n"
 "}\n"
 "\n"
 "QTabBar::tab {\n"
 "    background: #e2e8f0;\n"
-"    padding: 8px;\n"
-"    border-radius: 6px;\n"
+"    padding: 10px 16px;\n"
+"    border-radius: 8px;\n"
+"    margin-right: 4px;\n"
+"    color: #334155;\n"
 "}\n"
 "\n"
 "QTabBar::tab:selected {\n"
 "    background: #2563eb;\n"
 "    color: white;\n"
+"}\n"
+"\n"
+"QTabBar::tab:hover {\n"
+"    background: #cbd5e1;\n"
 "}\n"
 "")
         self.CustomerWindow.setObjectName("CustomerWindow")
@@ -96,17 +147,27 @@ class Ui_MainWindow(object):
         self.btnSearch = QtWidgets.QPushButton(parent=self.tab)
         self.btnSearch.setGeometry(QtCore.QRect(650, 400, 121, 41))
         self.btnSearch.setObjectName("btnSearch")
-        self.btnBuyQR = QtWidgets.QPushButton(parent=self.tab)
-        self.btnBuyQR.setGeometry(QtCore.QRect(350, 400, 111, 41))
-        self.btnBuyQR.setObjectName("btnBuyQR")
-        self.btnRent = QtWidgets.QPushButton(parent=self.tab)
-        self.btnRent.setGeometry(QtCore.QRect(210, 400, 101, 41))
-        self.btnRent.setObjectName("btnRent")
+        self.cmbCategoryFilter = QtWidgets.QComboBox(parent=self.tab)
+        self.cmbCategoryFilter.setGeometry(QtCore.QRect(10, 10, 121, 31))
+        self.cmbCategoryFilter.setObjectName("cmbCategoryFilter")
+        self.cmbCategoryFilter.addItem("Tất cả")
+        self.lblQtyLabel = QtWidgets.QLabel(parent=self.tab)
+        self.lblQtyLabel.setGeometry(QtCore.QRect(145, 10, 70, 31))
+        self.lblQtyLabel.setObjectName("lblQtyLabel")
         self.spinQuantity = QtWidgets.QSpinBox(parent=self.tab)
-        self.spinQuantity.setGeometry(QtCore.QRect(20, 391, 141, 31))
+        self.spinQuantity.setGeometry(QtCore.QRect(215, 10, 90, 31))
         self.spinQuantity.setObjectName("spinQuantity")
+        self.spinQuantity.setMinimum(0)
+        self.lblDaysLabel = QtWidgets.QLabel(parent=self.tab)
+        self.lblDaysLabel.setGeometry(QtCore.QRect(315, 10, 70, 31))
+        self.lblDaysLabel.setObjectName("lblDaysLabel")
+        self.spinRentDays = QtWidgets.QSpinBox(parent=self.tab)
+        self.spinRentDays.setGeometry(QtCore.QRect(390, 10, 90, 31))
+        self.spinRentDays.setMinimum(1)
+        self.spinRentDays.setMaximum(365)
+        self.spinRentDays.setObjectName("spinRentDays")
         self.tableBooks = QtWidgets.QTableWidget(parent=self.tab)
-        self.tableBooks.setGeometry(QtCore.QRect(-10, 60, 801, 311))
+        self.tableBooks.setGeometry(QtCore.QRect(10, 60, 781, 311))
         self.tableBooks.setEditTriggers(QtWidgets.QAbstractItemView.EditTrigger.NoEditTriggers)
         self.tableBooks.setSelectionBehavior(QtWidgets.QAbstractItemView.SelectionBehavior.SelectRows)
         self.tableBooks.setObjectName("tableBooks")
@@ -126,25 +187,28 @@ class Ui_MainWindow(object):
         self.tableBooks.setHorizontalHeaderItem(5, item)
         item = QtWidgets.QTableWidgetItem()
         self.tableBooks.setHorizontalHeaderItem(6, item)
-        self.spinRentDays = QtWidgets.QSpinBox(parent=self.tab)
-        self.spinRentDays.setGeometry(QtCore.QRect(20, 440, 141, 31))
-        self.spinRentDays.setMinimum(1)
-        self.spinRentDays.setMaximum(365)
-        self.spinRentDays.setObjectName("spinRentDays")
-        self.btnBuyVNPay = QtWidgets.QPushButton(parent=self.tab)
-        self.btnBuyVNPay.setGeometry(QtCore.QRect(480, 400, 93, 41))
-        self.btnBuyVNPay.setObjectName("btnBuyVNPay")
-        self.btnApplyPromo = QtWidgets.QPushButton(parent=self.tab)
-        self.btnApplyPromo.setGeometry(QtCore.QRect(440, 450, 101, 41))
-        self.btnApplyPromo.setObjectName("btnApplyPromo")
-        self.txtPromo = QtWidgets.QLineEdit(parent=self.tab)
-        self.txtPromo.setGeometry(QtCore.QRect(10, 10, 141, 31))
-        self.txtPromo.setObjectName("txtPromo")
+        self.tableBooks.horizontalHeader().setStretchLastSection(True)
+        self.btnLoad = QtWidgets.QPushButton(parent=self.tab)
+        self.btnLoad.setGeometry(QtCore.QRect(640, 450, 131, 41))
+        self.btnLoad.setObjectName("btnLoad")
+        self.btnAddToCart = QtWidgets.QPushButton(parent=self.tab)
+        self.btnAddToCart.setGeometry(QtCore.QRect(320, 400, 101, 41))
+        self.btnAddToCart.setObjectName("btnAddToCart")
+        self.btnViewRentCart = QtWidgets.QPushButton(parent=self.tab)
+        self.btnViewRentCart.setGeometry(QtCore.QRect(320, 450, 101, 41))
+        self.btnViewRentCart.setObjectName("btnViewRentCart")
+        self.btnAddToBuyCart = QtWidgets.QPushButton(parent=self.tab)
+        self.btnAddToBuyCart.setGeometry(QtCore.QRect(40, 397, 93, 41))
+        self.btnAddToBuyCart.setObjectName("btnAddToBuyCart")
+        self.btnViewBuyCart = QtWidgets.QPushButton(parent=self.tab)
+        self.btnViewBuyCart.setGeometry(QtCore.QRect(40, 450, 93, 41))
+        self.btnViewBuyCart.setObjectName("btnViewBuyCart")
         self.CustomerWindow.addTab(self.tab, "")
         self.tab_2 = QtWidgets.QWidget()
         self.tab_2.setObjectName("tab_2")
         self.tableSales = QtWidgets.QTableWidget(parent=self.tab_2)
-        self.tableSales.setGeometry(QtCore.QRect(0, 70, 771, 301))
+        self.tableSales.setGeometry(QtCore.QRect(0, 70, 801, 301))
+        self.tableSales.setTextElideMode(QtCore.Qt.TextElideMode.ElideNone)
         self.tableSales.setObjectName("tableSales")
         self.tableSales.setColumnCount(4)
         self.tableSales.setRowCount(0)
@@ -156,6 +220,7 @@ class Ui_MainWindow(object):
         self.tableSales.setHorizontalHeaderItem(2, item)
         item = QtWidgets.QTableWidgetItem()
         self.tableSales.setHorizontalHeaderItem(3, item)
+        self.tableSales.horizontalHeader().setStretchLastSection(True)
         self.txtSearchSales = QtWidgets.QLineEdit(parent=self.tab_2)
         self.txtSearchSales.setGeometry(QtCore.QRect(520, 20, 251, 31))
         self.txtSearchSales.setObjectName("txtSearchSales")
@@ -170,6 +235,7 @@ class Ui_MainWindow(object):
         self.tab_3.setObjectName("tab_3")
         self.tableRentals = QtWidgets.QTableWidget(parent=self.tab_3)
         self.tableRentals.setGeometry(QtCore.QRect(0, 60, 791, 291))
+        self.tableRentals.setTextElideMode(QtCore.Qt.TextElideMode.ElideNone)
         self.tableRentals.setObjectName("tableRentals")
         self.tableRentals.setColumnCount(6)
         self.tableRentals.setRowCount(0)
@@ -185,6 +251,7 @@ class Ui_MainWindow(object):
         self.tableRentals.setHorizontalHeaderItem(4, item)
         item = QtWidgets.QTableWidgetItem()
         self.tableRentals.setHorizontalHeaderItem(5, item)
+        self.tableRentals.horizontalHeader().setStretchLastSection(True)
         self.btnSearchRentals = QtWidgets.QPushButton(parent=self.tab_3)
         self.btnSearchRentals.setGeometry(QtCore.QRect(500, 390, 111, 41))
         self.btnSearchRentals.setObjectName("btnSearchRentals")
@@ -200,28 +267,40 @@ class Ui_MainWindow(object):
         self.CustomerWindow.addTab(self.tab_3, "")
         self.tab_4 = QtWidgets.QWidget()
         self.tab_4.setObjectName("tab_4")
+        self.lblUsername = QtWidgets.QLabel(parent=self.tab_4)
+        self.lblUsername.setGeometry(QtCore.QRect(70, 40, 381, 31))
+        self.lblUsername.setObjectName("lblUsername")
         self.lblName = QtWidgets.QLabel(parent=self.tab_4)
-        self.lblName.setGeometry(QtCore.QRect(70, 120, 171, 31))
+        self.lblName.setGeometry(QtCore.QRect(70, 90, 381, 31))
         self.lblName.setObjectName("lblName")
         self.lblEmail = QtWidgets.QLabel(parent=self.tab_4)
-        self.lblEmail.setGeometry(QtCore.QRect(70, 200, 381, 41))
+        self.lblEmail.setGeometry(QtCore.QRect(70, 140, 381, 31))
         self.lblEmail.setObjectName("lblEmail")
-        self.lblUsername = QtWidgets.QLabel(parent=self.tab_4)
-        self.lblUsername.setGeometry(QtCore.QRect(70, 60, 171, 31))
-        self.lblUsername.setObjectName("lblUsername")
-        self.btnChangePassword = QtWidgets.QPushButton(parent=self.tab_4)
-        self.btnChangePassword.setGeometry(QtCore.QRect(182, 290, 111, 41))
-        self.btnChangePassword.setObjectName("btnChangePassword")
-        self.btnLogout = QtWidgets.QPushButton(parent=self.tab_4)
-        self.btnLogout.setGeometry(QtCore.QRect(442, 290, 91, 41))
-        self.btnLogout.setObjectName("btnLogout")
+        self.lblPhone = QtWidgets.QLabel(parent=self.tab_4)
+        self.lblPhone.setGeometry(QtCore.QRect(70, 190, 381, 31))
+        self.lblPhone.setObjectName("lblPhone")
+        self.lblAddress = QtWidgets.QLabel(parent=self.tab_4)
+        self.lblAddress.setGeometry(QtCore.QRect(70, 240, 381, 31))
+        self.lblAddress.setObjectName("lblAddress")
         self.lblTotalSpent = QtWidgets.QLabel(parent=self.tab_4)
-        self.lblTotalSpent.setGeometry(QtCore.QRect(400, 70, 271, 41))
+        self.lblTotalSpent.setGeometry(QtCore.QRect(70, 290, 381, 31))
         self.lblTotalSpent.setObjectName("lblTotalSpent")
+        self.btnChangeUsername = QtWidgets.QPushButton(parent=self.tab_4)
+        self.btnChangeUsername.setGeometry(QtCore.QRect(70, 340, 131, 41))
+        self.btnChangeUsername.setObjectName("btnChangeUsername")
+        self.btnChangePassword = QtWidgets.QPushButton(parent=self.tab_4)
+        self.btnChangePassword.setGeometry(QtCore.QRect(220, 340, 131, 41))
+        self.btnChangePassword.setObjectName("btnChangePassword")
+        self.btnSettings = QtWidgets.QPushButton(parent=self.tab_4)
+        self.btnSettings.setGeometry(QtCore.QRect(370, 340, 131, 41))
+        self.btnSettings.setObjectName("btnSettings")
+        self.btnLogout = QtWidgets.QPushButton(parent=self.tab_4)
+        self.btnLogout.setGeometry(QtCore.QRect(520, 340, 131, 41))
+        self.btnLogout.setObjectName("btnLogout")
         self.CustomerWindow.addTab(self.tab_4, "")
         MainWindow.setCentralWidget(self.centralwidget)
         self.menubar = QtWidgets.QMenuBar(parent=MainWindow)
-        self.menubar.setGeometry(QtCore.QRect(0, 0, 793, 26))
+        self.menubar.setGeometry(QtCore.QRect(0, 0, 877, 26))
         self.menubar.setObjectName("menubar")
         MainWindow.setMenuBar(self.menubar)
         self.statusbar = QtWidgets.QStatusBar(parent=MainWindow)
@@ -229,7 +308,7 @@ class Ui_MainWindow(object):
         MainWindow.setStatusBar(self.statusbar)
 
         self.retranslateUi(MainWindow)
-        self.CustomerWindow.setCurrentIndex(0)
+        self.CustomerWindow.setCurrentIndex(1)
         QtCore.QMetaObject.connectSlotsByName(MainWindow)
 
     def retranslateUi(self, MainWindow):
@@ -237,8 +316,9 @@ class Ui_MainWindow(object):
         MainWindow.setWindowTitle(_translate("MainWindow", "MainWindow"))
         self.label.setText(_translate("MainWindow", "Khách Hàng"))
         self.btnSearch.setText(_translate("MainWindow", "Tìm kiếm "))
-        self.btnBuyQR.setText(_translate("MainWindow", "QR"))
-        self.btnRent.setText(_translate("MainWindow", "Thuê"))
+        self.lblQtyLabel.setText(_translate("MainWindow", "Số lượng"))
+        self.lblDaysLabel.setText(_translate("MainWindow", "Số ngày"))
+        self.tableBooks.setSortingEnabled(False)
         item = self.tableBooks.horizontalHeaderItem(0)
         item.setText(_translate("MainWindow", "Tên Truyện"))
         item = self.tableBooks.horizontalHeaderItem(1)
@@ -253,8 +333,11 @@ class Ui_MainWindow(object):
         item.setText(_translate("MainWindow", "Tồn Kho"))
         item = self.tableBooks.horizontalHeaderItem(6)
         item.setText(_translate("MainWindow", "Nhà XB"))
-        self.btnBuyVNPay.setText(_translate("MainWindow", "VNP"))
-        self.btnApplyPromo.setText(_translate("MainWindow", "Giảm Giá"))
+        self.btnLoad.setText(_translate("MainWindow", "LOAD"))
+        self.btnAddToCart.setText(_translate("MainWindow", "Add Thuê"))
+        self.btnViewRentCart.setText(_translate("MainWindow", "Cart Thuê"))
+        self.btnAddToBuyCart.setText(_translate("MainWindow", "ADD Mua"))
+        self.btnViewBuyCart.setText(_translate("MainWindow", "Cart Mua"))
         self.CustomerWindow.setTabText(self.CustomerWindow.indexOf(self.tab), _translate("MainWindow", " 📚 Danh Sách Truyện"))
         item = self.tableSales.horizontalHeaderItem(0)
         item.setText(_translate("MainWindow", "Tên Truyện"))
@@ -283,10 +366,14 @@ class Ui_MainWindow(object):
         self.btnLoadRentals.setText(_translate("MainWindow", "LOAD"))
         self.btnReturn.setText(_translate("MainWindow", "Trả"))
         self.CustomerWindow.setTabText(self.CustomerWindow.indexOf(self.tab_3), _translate("MainWindow", "📖 Lịch Sử Thuê"))
-        self.lblName.setText(_translate("MainWindow", "Name"))
-        self.lblEmail.setText(_translate("MainWindow", "Email"))
-        self.lblUsername.setText(_translate("MainWindow", "UserName"))
-        self.btnChangePassword.setText(_translate("MainWindow", "ĐỔi "))
-        self.btnLogout.setText(_translate("MainWindow", "Logout"))
-        self.lblTotalSpent.setText(_translate("MainWindow", "Tổng tiền"))
+        self.lblName.setText(_translate("MainWindow", "Họ tên: "))
+        self.lblEmail.setText(_translate("MainWindow", "Email: "))
+        self.lblUsername.setText(_translate("MainWindow", "Tên đăng nhập: "))
+        self.lblPhone.setText(_translate("MainWindow", "SĐT: "))
+        self.lblAddress.setText(_translate("MainWindow", "Địa chỉ: "))
+        self.lblTotalSpent.setText(_translate("MainWindow", "Tổng chi tiêu: "))
+        self.btnChangeUsername.setText(_translate("MainWindow", "Đổi tài khoản"))
+        self.btnChangePassword.setText(_translate("MainWindow", "Đổi mật khẩu"))
+        self.btnSettings.setText(_translate("MainWindow", "Cài đặt"))
+        self.btnLogout.setText(_translate("MainWindow", "Đăng xuất"))
         self.CustomerWindow.setTabText(self.CustomerWindow.indexOf(self.tab_4), _translate("MainWindow", "👤 Tài Khoản"))

@@ -6,8 +6,8 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>793</width>
-    <height>616</height>
+    <width>877</width>
+    <height>657</height>
    </rect>
   </property>
   <property name="windowTitle">
@@ -37,78 +37,129 @@
    <widget class="QTabWidget" name="CustomerWindow">
     <property name="geometry">
      <rect>
-      <x>10</x>
-      <y>40</y>
-      <width>781</width>
-      <height>531</height>
+      <x>20</x>
+      <y>50</y>
+      <width>821</width>
+      <height>541</height>
      </rect>
     </property>
     <property name="styleSheet">
      <string notr="true">self.setStyleSheet
+/* ================= GLOBAL ================= */
 QMainWindow {
-    background-color: #f4f6f9;
+    background-color: #f1f5f9;
+    font-family: Segoe UI;
 }
 
+/* ================= SIDEBAR ================= */
 QWidget#sidebar {
-    background-color: #1e293b;
-}
-
-QPushButton {
-    background-color: transparent;
-    color: black;
-    padding: 10px;
-    border-radius: 8px;
-    text-align: left;
-}
-
-QPushButton:hover {
-    background-color: #334155;
-}
-
-QPushButton:pressed {
     background-color: #0f172a;
 }
 
-QLabel {
+/* ================= BUTTON ================= */
+QPushButton {
+    background-color: #2563eb;
+    color: white;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+QPushButton:hover {
+    background-color: #1d4ed8;
+}
+
+QPushButton:pressed {
+    background-color: #1e40af;
+}
+/* Button chính (nếu muốn nổi bật) */
+QPushButton#primaryButton {
+    background-color: #2563eb;
     color: white;
     font-weight: bold;
 }
 
-QTableWidget {
-    background-color: white;
-    border-radius: 10px;
-    gridline-color: #e5e7eb;
+QPushButton#primaryButton:hover {
+    background-color: #1d4ed8;
 }
 
-QLineEdit {
-    padding: 8px;
-    border: 1px solid #ccc;
-    border-radius: 8px;
-}
+/* ================= LABEL ================= */
 QLabel {
+    color: #1e293b;
+    font-size: 14px;
+}
+
+QLabel#titleLabel {
     font-size: 22px;
     font-weight: bold;
-    color: #1e293b;
+    color: #0f172a;
 }
 
+QLabel#sidebarLabel {
+    color: white;
+    font-weight: bold;
+}
+
+/* ================= INPUT ================= */
+QLineEdit {
+    padding: 8px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    background: white;
+}
+
+QLineEdit:focus {
+    border: 1px solid #2563eb;
+}
+
+/* ================= TABLE ================= */
+QTableWidget {
+    background-color: white;
+    border-radius: 12px;
+    gridline-color: #e2e8f0;
+    border: none;
+    selection-background-color: #dbeafe;
+    selection-color: #0f172a;
+}
+
+QHeaderView::section {
+    background-color: #f8fafc;
+    padding: 8px;
+    border: none;
+    font-weight: bold;
+    color: #334155;
+}
+
+/* hover dòng */
+QTableWidget::item:hover {
+    background-color: #f1f5f9;
+}
+
+/* ================= TAB ================= */
 QTabWidget::pane {
     border: none;
 }
 
 QTabBar::tab {
     background: #e2e8f0;
-    padding: 8px;
-    border-radius: 6px;
+    padding: 10px 16px;
+    border-radius: 8px;
+    margin-right: 4px;
+    color: #334155;
 }
 
 QTabBar::tab:selected {
     background: #2563eb;
     color: white;
 }
+
+QTabBar::tab:hover {
+    background: #cbd5e1;
+}
 </string>
     </property>
     <property name="currentIndex">
-     <number>0</number>
+     <number>1</number>
     </property>
     <widget class="QWidget" name="tab">
      <attribute name="title">
@@ -137,37 +188,11 @@ QTabBar::tab:selected {
        <string>Tìm kiếm </string>
       </property>
      </widget>
-     <widget class="QPushButton" name="btnBuyQR">
-      <property name="geometry">
-       <rect>
-        <x>350</x>
-        <y>400</y>
-        <width>111</width>
-        <height>41</height>
-       </rect>
-      </property>
-      <property name="text">
-       <string>QR</string>
-      </property>
-     </widget>
-     <widget class="QPushButton" name="btnRent">
-      <property name="geometry">
-       <rect>
-        <x>210</x>
-        <y>400</y>
-        <width>101</width>
-        <height>41</height>
-       </rect>
-      </property>
-      <property name="text">
-       <string>Thuê</string>
-      </property>
-     </widget>
      <widget class="QSpinBox" name="spinQuantity">
       <property name="geometry">
        <rect>
-        <x>20</x>
-        <y>391</y>
+        <x>100</x>
+        <y>10</y>
         <width>141</width>
         <height>31</height>
        </rect>
@@ -176,9 +201,9 @@ QTabBar::tab:selected {
      <widget class="QTableWidget" name="tableBooks">
       <property name="geometry">
        <rect>
-        <x>-10</x>
+        <x>10</x>
         <y>60</y>
-        <width>801</width>
+        <width>781</width>
         <height>311</height>
        </rect>
       </property>
@@ -188,6 +213,12 @@ QTabBar::tab:selected {
       <property name="selectionBehavior">
        <enum>QAbstractItemView::SelectRows</enum>
       </property>
+      <property name="sortingEnabled">
+       <bool>false</bool>
+      </property>
+      <attribute name="horizontalHeaderStretchLastSection">
+       <bool>true</bool>
+      </attribute>
       <column>
        <property name="text">
         <string>Tên Truyện</string>
@@ -227,8 +258,8 @@ QTabBar::tab:selected {
      <widget class="QSpinBox" name="spinRentDays">
       <property name="geometry">
        <rect>
-        <x>20</x>
-        <y>440</y>
+        <x>310</x>
+        <y>10</y>
         <width>141</width>
         <height>31</height>
        </rect>
@@ -240,40 +271,69 @@ QTabBar::tab:selected {
        <number>365</number>
       </property>
      </widget>
-     <widget class="QPushButton" name="btnBuyVNPay">
+     <widget class="QPushButton" name="btnLoad">
       <property name="geometry">
        <rect>
-        <x>480</x>
-        <y>400</y>
-        <width>93</width>
+        <x>640</x>
+        <y>450</y>
+        <width>131</width>
         <height>41</height>
        </rect>
       </property>
       <property name="text">
-       <string>VNP</string>
+       <string>LOAD</string>
       </property>
      </widget>
-     <widget class="QPushButton" name="btnApplyPromo">
+     <widget class="QPushButton" name="btnAddToCart">
       <property name="geometry">
        <rect>
-        <x>440</x>
+        <x>320</x>
+        <y>400</y>
+        <width>101</width>
+        <height>41</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>Add Thuê</string>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="btnViewRentCart">
+      <property name="geometry">
+       <rect>
+        <x>320</x>
         <y>450</y>
         <width>101</width>
         <height>41</height>
        </rect>
       </property>
       <property name="text">
-       <string>Giảm Giá</string>
+       <string>Cart Thuê</string>
       </property>
      </widget>
-     <widget class="QLineEdit" name="txtPromo">
+     <widget class="QPushButton" name="btnAddToBuyCart">
       <property name="geometry">
        <rect>
-        <x>10</x>
-        <y>10</y>
-        <width>141</width>
-        <height>31</height>
+        <x>40</x>
+        <y>397</y>
+        <width>93</width>
+        <height>41</height>
        </rect>
+      </property>
+      <property name="text">
+       <string>ADD Mua</string>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="btnViewBuyCart">
+      <property name="geometry">
+       <rect>
+        <x>40</x>
+        <y>450</y>
+        <width>93</width>
+        <height>41</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>Cart Mua</string>
       </property>
      </widget>
     </widget>
@@ -286,10 +346,16 @@ QTabBar::tab:selected {
        <rect>
         <x>0</x>
         <y>70</y>
-        <width>771</width>
+        <width>801</width>
         <height>301</height>
        </rect>
       </property>
+      <property name="textElideMode">
+       <enum>Qt::ElideNone</enum>
+      </property>
+      <attribute name="horizontalHeaderStretchLastSection">
+       <bool>true</bool>
+      </attribute>
       <column>
        <property name="text">
         <string>Tên Truyện</string>
@@ -361,6 +427,12 @@ QTabBar::tab:selected {
         <height>291</height>
        </rect>
       </property>
+      <property name="textElideMode">
+       <enum>Qt::ElideNone</enum>
+      </property>
+      <attribute name="horizontalHeaderStretchLastSection">
+       <bool>true</bool>
+      </attribute>
       <column>
        <property name="text">
         <string>Tên Truyện</string>
@@ -532,7 +604,7 @@ QTabBar::tab:selected {
     <rect>
      <x>0</x>
      <y>0</y>
-     <width>793</width>
+     <width>877</width>
      <height>26</height>
     </rect>
    </property>

@@ -12,7 +12,7 @@ from PyQt6 import QtCore, QtGui, QtWidgets
 class Ui_MainWindow(object):
     def setupUi(self, MainWindow):
         MainWindow.setObjectName("MainWindow")
-        MainWindow.resize(639, 312)
+        MainWindow.resize(639, 318)
         MainWindow.setStyleSheet("\n"
 "QMainWindow {\n"
 "    background-color: qlineargradient(\n"
@@ -84,6 +84,9 @@ class Ui_MainWindow(object):
         self.btnRegister = QtWidgets.QPushButton(parent=self.centralwidget)
         self.btnRegister.setGeometry(QtCore.QRect(250, 210, 351, 41))
         self.btnRegister.setObjectName("btnRegister")
+        self.btnForgotPassword = QtWidgets.QPushButton(parent=self.centralwidget)
+        self.btnForgotPassword.setGeometry(QtCore.QRect(250, 260, 351, 31))
+        self.btnForgotPassword.setObjectName("btnForgotPassword")
         self.label_3 = QtWidgets.QLabel(parent=self.centralwidget)
         self.label_3.setGeometry(QtCore.QRect(0, 10, 241, 241))
         self.label_3.setStyleSheet("")
@@ -109,4 +112,5 @@ class Ui_MainWindow(object):
         self.label.setText(_translate("MainWindow", "Name :"))
         self.label_2.setText(_translate("MainWindow", "Password : "))
         self.btnLogin.setText(_translate("MainWindow", "ĐĂNG NHẬP"))
+        self.btnForgotPassword.setText(_translate("MainWindow", "Quên mật khẩu"))
         self.btnRegister.setText(_translate("MainWindow", "ĐĂNG KÝ"))

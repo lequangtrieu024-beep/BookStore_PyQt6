@@ -53,14 +53,30 @@ class UserModel:
         cursor.execute("""
             SELECT * FROM users
             WHERE role='Khách hàng'
-            AND (fullname LIKE ? OR username LIKE ? OR email LIKE ?)
+            AND (
+                fullname LIKE ? OR username LIKE ? OR email LIKE ? OR phone LIKE ? OR address LIKE ?
+            )
         """, (
+            f"%{keyword}%",
+            f"%{keyword}%",
             f"%{keyword}%",
             f"%{keyword}%",
             f"%{keyword}%"
         ))
 
         return cursor.fetchall()
+
+    def add_customer(self, fullname, username, password, phone, email, address="", birthday="", gender="", note=""):
+        try:
+            cursor = self.db.conn.cursor()
+            cursor.execute("""
+                INSERT INTO users(fullname, username, password, phone, email, role, address, birthday, gender, note)
+                VALUES (?, ?, ?, ?, ?, 'Khách hàng', ?, ?, ?, ?)
+            """, (fullname, username, password, phone, email, address, birthday, gender, note))
+            self.db.conn.commit()
+            return True, "Thêm khách hàng thành công"
+        except Exception as e:
+            return False, str(e)
 
     def delete_customer(self, user_id):
 

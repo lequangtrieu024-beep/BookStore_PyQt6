@@ -1,3 +1,4 @@
+
 from datetime import datetime
 
 class PromotionModel:
@@ -57,20 +58,20 @@ class PromotionModel:
         if not promo:
             return False, "Mã không tồn tại", 0
 
-        # Kiểm tra hết hạn
+        # Kiểm tra hết hạn — so sánh date thôi, không tính giờ
         if promo["expiry_date"]:
-            expiry = datetime.strptime(promo["expiry_date"], "%Y-%m-%d")
-            if datetime.now() > expiry:
+            expiry = datetime.strptime(promo["expiry_date"], "%Y-%m-%d").date()
+            if datetime.now().date() > expiry:  # 👈 .date() cả 2 vế
                 return False, "Mã đã hết hạn", 0
 
         # Kiểm tra số lượt
         if promo["usage_limit"] > 0 and \
-           promo["used_count"] >= promo["usage_limit"]:
-            return False, "Mã đã hết lượt", 0
+        promo["used_count"] >= promo["usage_limit"]:
+            return False, "Mã đã hết lượt sử dụng", 0
 
         # Kiểm tra đơn tối thiểu
         if order_total < promo["min_order"]:
-            return False, "Chưa đủ điều kiện áp dụng", 0
+            return False, f"Đơn tối thiểu {promo['min_order']:,.0f} đ", 0
 
         # Tính tiền giảm
         if promo["discount_type"] == "PERCENT":

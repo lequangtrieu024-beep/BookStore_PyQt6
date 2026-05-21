@@ -1,5 +1,6 @@
 from models.book_model import BookModel
 from models.promotion_model import PromotionModel
+from models.category_model import CategoryModel
 from PyQt6.QtWidgets import QTableWidgetItem, QMessageBox, QHeaderView
 from PyQt6.QtCore import Qt
 from models.rental_model import RentalModel
@@ -15,7 +16,8 @@ class AdminController:
         # Models
         self.book_model = BookModel(self.db)
         self.promo_model = PromotionModel(self.db)
-        self.rental_model = RentalModel(self.db) 
+        self.rental_model = RentalModel(self.db)
+        self.category_model = CategoryModel(self.db) 
 
         # Setup
         self.setup_promo_events()
@@ -25,6 +27,7 @@ class AdminController:
         self.ui.tablePromotions.horizontalHeader().setSectionResizeMode(
             QHeaderView.ResizeMode.Stretch
         )
+        
 
     # =====================================================
     # UI CONFIG
@@ -145,23 +148,26 @@ class AdminController:
             return self.book_model.search_books(keyword)
         return self.book_model.get_all_books()
 
+    def get_books_by_category(self, category):
+        return self.book_model.get_books_by_category(category)
+
     def add_book(self, title, category, author, publisher,
-                 price, rental_price, quantity):
+                 price, rental_price, quantity, year=None):
 
         if title == "":
             return False, "Tên sách không được để trống"
 
         return self.book_model.add_book(
             title, category, author, publisher,
-            price, rental_price, quantity
+            price, rental_price, quantity, year
         )
 
     def update_book(self, book_id, title, category, author,
-                    publisher, price, rental_price, quantity):
+                    publisher, price, rental_price, quantity, year=None):
 
         return self.book_model.update_book(
             book_id, title, category, author,
-            publisher, price, rental_price, quantity
+            publisher, price, rental_price, quantity, year
         )
 
     def delete_book(self, book_id):
@@ -169,6 +175,26 @@ class AdminController:
             return False, "Không thể xóa! Sách đang được thuê và chưa trả."
 
         return self.book_model.delete_book(book_id)
+
+    # =====================================================
+    # CATEGORY FUNCTIONS
+    # =====================================================
+
+    def get_all_categories(self):
+        """Get all categories"""
+        return self.category_model.get_all_categories()
+
+    def add_category(self, name):
+        """Add a new category"""
+        return self.category_model.add_category(name)
+
+    def update_category(self, category_id, name):
+        """Update an existing category"""
+        return self.category_model.update_category(category_id, name)
+
+    def delete_category(self, category_id):
+        """Delete a category"""
+        return self.category_model.delete_category(category_id)
 
     def load_customers(self, keyword=""):
         return self.db.get_customers(keyword)

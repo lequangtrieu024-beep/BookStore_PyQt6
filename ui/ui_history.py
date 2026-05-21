@@ -18,6 +18,7 @@ class Ui_MainWindow(object):
         self.tabWidget = QtWidgets.QTabWidget(parent=self.centralwidget)
         self.tabWidget.setGeometry(QtCore.QRect(0, 60, 801, 481))
         self.tabWidget.setObjectName("tabWidget")
+        self.tabWidget.raise_()
         self.tab = QtWidgets.QWidget()
         self.tab.setObjectName("tab")
         self.tableSales = QtWidgets.QTableWidget(parent=self.tab)
@@ -58,6 +59,6 @@ class Ui_MainWindow(object):
     def retranslateUi(self, MainWindow):
         _translate = QtCore.QCoreApplication.translate
         MainWindow.setWindowTitle(_translate("MainWindow", "MainWindow"))
-        self.tabWidget.setTabText(self.tabWidget.indexOf(self.tab), _translate("MainWindow", "Sales"))
-        self.tabWidget.setTabText(self.tabWidget.indexOf(self.tab_2), _translate("MainWindow", "Rent"))
+        self.tabWidget.setTabText(self.tabWidget.indexOf(self.tab), _translate("MainWindow", "Đã mua"))
+        self.tabWidget.setTabText(self.tabWidget.indexOf(self.tab_2), _translate("MainWindow", "Đã thuê"))
         self.label.setText(_translate("MainWindow", "Lịch sử"))

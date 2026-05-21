@@ -1,7 +1,8 @@
 from PyQt6.QtWidgets import (
     QMainWindow,
     QMessageBox,
-    QLineEdit
+    QLineEdit,
+    QInputDialog
 )
 
 from PyQt6.QtGui import (
@@ -27,6 +28,7 @@ class LoginWindow(QMainWindow):
 
         self.ui = Ui_MainWindow()
         self.ui.setupUi(self)
+        self.move(200, 0)
 
         self.db = Database()
 
@@ -55,6 +57,13 @@ class LoginWindow(QMainWindow):
         # ================= BUTTONS =================
         self.ui.btnLogin.clicked.connect(
             self.login
+        )
+
+        self.ui.btnForgotPassword.clicked.connect(
+            self.forgot_password
+        )
+        self.ui.btnForgotPassword.setStyleSheet(
+            "background: transparent; color: white; border: none; text-decoration: underline; font-size: 13px;"
         )
 
         self.ui.btnRegister.clicked.connect(
@@ -110,6 +119,81 @@ class LoginWindow(QMainWindow):
 
         self.register_window = RegisterWindow()
         self.register_window.show()
+
+    # =====================================================
+    # FORGOT PASSWORD
+    # =====================================================
+
+    def forgot_password(self):
+        identifier = self.ui.txtUsername.text().strip()
+        if not identifier:
+            identifier, ok = QInputDialog.getText(
+                self,
+                "Quên mật khẩu",
+                "Nhập tên đăng nhập hoặc số điện thoại hiện tại:",
+            )
+            if not ok or not identifier.strip():
+                return
+            identifier = identifier.strip()
+
+        new_username, ok = QInputDialog.getText(
+            self,
+            "Quên mật khẩu",
+            "Nhập tên đăng nhập mới:",
+        )
+        if not ok or not new_username.strip():
+            QMessageBox.warning(
+                self,
+                "Lỗi",
+                "Tên đăng nhập mới không được để trống"
+            )
+            return
+
+        new_password, ok = QInputDialog.getText(
+            self,
+            "Quên mật khẩu",
+            "Nhập mật khẩu mới:",
+            QLineEdit.EchoMode.Password
+        )
+        if not ok or not new_password.strip():
+            QMessageBox.warning(
+                self,
+                "Lỗi",
+                "Mật khẩu mới không được để trống"
+            )
+            return
+
+        confirm_password, ok = QInputDialog.getText(
+            self,
+            "Quên mật khẩu",
+            "Xác nhận mật khẩu mới:",
+            QLineEdit.EchoMode.Password
+        )
+        if not ok or new_password != confirm_password:
+            QMessageBox.warning(
+                self,
+                "Lỗi",
+                "Mật khẩu xác nhận không khớp"
+            )
+            return
+
+        success, message = self.controller.reset_password(
+            identifier,
+            new_username.strip(),
+            new_password
+        )
+        if success:
+            QMessageBox.information(
+                self,
+                "Thành công",
+                message
+            )
+        else:
+            QMessageBox.warning(
+                self,
+                "Lỗi",
+                message
+            )
 
     # =====================================================
     # LOGIN

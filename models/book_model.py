@@ -17,6 +17,17 @@ class BookModel:
         return cursor.fetchall()
 
     # =====================================================
+    # GET BOOKS BY CATEGORY
+
+    def get_books_by_category(self, category):
+
+        cursor = self.db.conn.cursor()
+
+        cursor.execute("SELECT * FROM books WHERE category = ?", (category,))
+
+        return cursor.fetchall()
+
+    # =====================================================
     # SEARCH BOOKS
     # =====================================================
 
@@ -50,7 +61,8 @@ class BookModel:
         publisher,
         price,
         rental_price,
-        quantity
+        quantity,
+        year=None
     ):
 
         try:
@@ -65,9 +77,10 @@ class BookModel:
                     publisher,
                     price,
                     rental_price,
-                    quantity
+                    quantity,
+                    year
                 )
-                VALUES(?, ?, ?, ?, ?, ?, ?)
+                VALUES(?, ?, ?, ?, ?, ?, ?, ?)
             """, (
                 title,
                 category,
@@ -75,7 +88,8 @@ class BookModel:
                 publisher,
                 price,
                 rental_price,
-                quantity
+                quantity,
+                year
             ))
 
             self.db.conn.commit()
@@ -98,7 +112,8 @@ class BookModel:
         publisher,
         price,
         rental_price,
-        quantity
+        quantity,
+        year=None
     ):
 
         try:
@@ -114,7 +129,8 @@ class BookModel:
                     publisher=?,
                     price=?,
                     rental_price=?,
-                    quantity=?
+                    quantity=?,
+                    year=?
                 WHERE id=?
             """, (
                 title,
@@ -124,6 +140,7 @@ class BookModel:
                 price,
                 rental_price,
                 quantity,
+                year,
                 book_id
             ))
 

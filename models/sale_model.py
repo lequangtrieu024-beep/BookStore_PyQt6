@@ -3,79 +3,61 @@ class SaleModel:
     def __init__(self, db):
         self.db = db
 
-    def create_sale(self, user_id, items, payment_method, promo_code=None, discount_amount=0):
+    def create_sale(self, user_id, items, payment_method, promo_code, discount):
 
-            cursor = self.db.conn.cursor()
+        cursor = self.db.conn.cursor()
+
+        try:
             total = 0
 
-            # ================== TÍNH TỔNG ==================
+            # Tính tổng
             for book_id, quantity in items:
-
-                cursor.execute(
-                    "SELECT * FROM books WHERE id=?",
-                    (book_id,)
-                )
+                cursor.execute("SELECT price, quantity FROM books WHERE id=?", (book_id,))
                 book = cursor.fetchone()
 
                 if not book:
-                    return False, "Sách không tồn tại"
+                    raise Exception("Sách không tồn tại")
 
                 if book["quantity"] < quantity:
-                    return False, f"Sách {book['title']} không đủ số lượng"
+                    raise Exception("Không đủ tồn kho")
 
                 total += book["price"] * quantity
 
-            # ================== TRỪ GIẢM GIÁ ==================
-            final_total = total - discount_amount
-
+            final_total = total - discount
             if final_total < 0:
                 final_total = 0
 
-            # ================== INSERT SALE ==================
+            # 1️⃣ Insert sale có total
             cursor.execute("""
-                INSERT INTO sales(user_id, total, payment_method, promo_code, discount)
+                INSERT INTO sales (user_id, total, payment_method, promo_code, discount)
                 VALUES (?, ?, ?, ?, ?)
-            """, (
-                user_id,
-                final_total,
-                payment_method,
-                promo_code,
-                discount_amount
-            ))
+            """, (user_id, final_total, payment_method, promo_code, discount))
 
             sale_id = cursor.lastrowid
 
-            # ================== CHI TIẾT + TRỪ KHO ==================
+            # 2️⃣ Insert chi tiết + trừ kho
             for book_id, quantity in items:
 
-                cursor.execute(
-                    "SELECT * FROM books WHERE id=?",
-                    (book_id,)
-                )
+                cursor.execute("SELECT price FROM books WHERE id=?", (book_id,))
                 book = cursor.fetchone()
 
                 cursor.execute("""
-                    INSERT INTO sale_details(sale_id, book_id, quantity, price)
+                    INSERT INTO sale_details (sale_id, book_id, quantity, price)
                     VALUES (?, ?, ?, ?)
-                """, (
-                    sale_id,
-                    book_id,
-                    quantity,
-                    book["price"]
-                ))
+                """, (sale_id, book_id, quantity, book["price"]))
 
                 cursor.execute("""
                     UPDATE books
                     SET quantity = quantity - ?
-                    WHERE id=?
-                """, (
-                    quantity,
-                    book_id
-                ))
+                    WHERE id = ?
+                """, (quantity, book_id))
 
             self.db.conn.commit()
+            return True, "Thanh toán thành công"
 
-            return True, "Mua thành công"
+        except Exception as e:
+            self.db.conn.rollback()
+            return False, str(e)
     
     def get_sales_by_customer(self, user_id):
 

@@ -84,8 +84,8 @@ class HistoryWindow(QMainWindow):
         for row, rental in enumerate(rentals):
             self.ui.tableRent.insertRow(row)
 
-            self.ui.tableRent.setItem(row, 0, QTableWidgetItem(str(rental["title"])))
-            self.ui.tableRent.setItem(row, 1, QTableWidgetItem(str(rental["quantity"])))
-            self.ui.tableRent.setItem(row, 2, QTableWidgetItem(str(rental["rent_date"])))
-            self.ui.tableRent.setItem(row, 3, QTableWidgetItem(str(rental["return_date"] or "")))
-            self.ui.tableRent.setItem(row, 4, QTableWidgetItem(str(rental["status"])))
+            self.ui.tableRent.setItem(row, 0, QTableWidgetItem(str(rental.get("book_title", ""))))
+            self.ui.tableRent.setItem(row, 1, QTableWidgetItem(str(rental.get("quantity", ""))))
+            self.ui.tableRent.setItem(row, 2, QTableWidgetItem(str(rental.get("rent_date", ""))))
+            self.ui.tableRent.setItem(row, 3, QTableWidgetItem(str(rental.get("return_date", "") or "")))
+            self.ui.tableRent.setItem(row, 4, QTableWidgetItem(str(rental.get("status", ""))))

@@ -18,7 +18,12 @@ class RentalModel:
 
         total = 0
 
-        for book_id, quantity in items:
+        for item in items:
+            if isinstance(item, dict):
+                book_id = item.get("book_id")
+                quantity = item.get("quantity", 0)
+            else:
+                book_id, quantity = item
 
             cursor.execute("SELECT * FROM books WHERE id=?", (book_id,))
             book = cursor.fetchone()
@@ -35,13 +40,18 @@ class RentalModel:
         return_date = (datetime.now() + timedelta(days=days)).date()
 
         cursor.execute("""
-            INSERT INTO rentals(user_id, rent_date, return_date, total, status)
-            VALUES (?, ?, ?, ?, 'Chưa trả')
-        """, (user_id, rent_date, return_date, total))
+            INSERT INTO rentals(user_id, return_days, rent_date, return_date, total, status)
+            VALUES (?, ?, ?, ?, ?, 'Chưa trả')
+        """, (user_id, days, rent_date, return_date, total))
 
         rental_id = cursor.lastrowid
 
-        for book_id, quantity in items:
+        for item in items:
+            if isinstance(item, dict):
+                book_id = item.get("book_id")
+                quantity = item.get("quantity", 0)
+            else:
+                book_id, quantity = item
 
             cursor.execute("SELECT * FROM books WHERE id=?", (book_id,))
             book = cursor.fetchone()
@@ -109,18 +119,20 @@ class RentalModel:
         cursor.execute("""
             SELECT 
                 rentals.id AS rental_id,
-                GROUP_CONCAT(books.title, ', ') AS title,
+                GROUP_CONCAT(books.title, ', ') AS book_title,
                 SUM(rental_details.quantity) AS quantity,
                 SUM(rental_details.quantity * rental_details.price) AS total,
                 rentals.rent_date,
                 rentals.return_date,
+                rentals.return_days,
+                rentals.total AS total_price,
                 rentals.status
             FROM rentals
             JOIN rental_details ON rentals.id = rental_details.rental_id
             JOIN books ON books.id = rental_details.book_id
             WHERE rentals.user_id=?
             GROUP BY rentals.id
-            ORDER BY rentals.id DESC
+            ORDER BY rentals.id ASC
         """, (user_id,))
 
         rows = cursor.fetchall()
@@ -139,6 +151,54 @@ class RentalModel:
                     rental["return_date"], "%Y-%m-%d"
                 ).date()
 
+                if today > return_date:
+                    rental["status"] = "Quá hạn"
+
+            result.append(rental)
+
+        return result
+
+    def get_rentals(self, customer_id=None):
+
+        cursor = self.db.conn.cursor()
+
+        query = """
+            SELECT 
+                rentals.id AS rental_id,
+                users.fullname AS customer_name,
+                GROUP_CONCAT(books.title, ', ') AS book_title,
+                SUM(rental_details.quantity) AS quantity,
+                SUM(rental_details.quantity * rental_details.price) AS total,
+                rentals.rent_date,
+                rentals.return_date,
+                rentals.return_days,
+                rentals.status
+            FROM rentals
+            JOIN users ON users.id = rentals.user_id
+            JOIN rental_details ON rentals.id = rental_details.rental_id
+            JOIN books ON books.id = rental_details.book_id
+        """
+
+        params = []
+        if customer_id is not None:
+            query += " WHERE rentals.user_id = ?"
+            params.append(customer_id)
+
+        query += " GROUP BY rentals.id ORDER BY rentals.id ASC"
+        cursor.execute(query, params)
+
+        rows = cursor.fetchall()
+
+        result = []
+        today = datetime.now().date()
+
+        for rental in rows:
+            rental = dict(rental)
+
+            if rental["status"] == "Chưa trả":
+                return_date = datetime.strptime(
+                    rental["return_date"], "%Y-%m-%d"
+                ).date()
                 if today > return_date:
                     rental["status"] = "Quá hạn"
 
@@ -228,3 +288,45 @@ class RentalModel:
         """, (book_id,))
 
         return cursor.fetchone() is not None
+    
+    def return_book(self, rental_id):
+        conn = self.db.conn
+        cursor = conn.cursor()
+
+        # kiểm tra rental
+        cursor.execute("""
+            SELECT * FROM rentals WHERE id = ?
+        """, (rental_id,))
+
+        rental = cursor.fetchone()
+        if not rental:
+            return False
+
+        if rental["status"] == "Đã trả":
+            return False
+
+        # lấy chi tiết sách
+        cursor.execute("""
+            SELECT * FROM rental_details WHERE rental_id = ?
+        """, (rental_id,))
+
+        details = cursor.fetchall()
+
+        # cộng lại tồn kho
+        for item in details:
+            cursor.execute("""
+                UPDATE books
+                SET quantity = quantity + ?
+                WHERE id = ?
+            """, (item["quantity"], item["book_id"]))
+
+        # cập nhật trạng thái
+        cursor.execute("""
+            UPDATE rentals
+            SET status = 'Đã trả',
+                return_date = DATE('now')
+            WHERE id = ?
+        """, (rental_id,))
+
+        conn.commit()
+        return True

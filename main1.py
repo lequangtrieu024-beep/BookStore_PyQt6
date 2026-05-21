@@ -4,4 +4,4 @@ from views.login_window import LoginWindow
 app = QApplication(sys.argv)
 window = LoginWindow()
 window.show()
-sys.exit(app.exec())
+sys.exit(app.exec()) 

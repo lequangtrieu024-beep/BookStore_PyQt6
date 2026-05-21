@@ -21,11 +21,9 @@ class CustomerWindow(QMainWindow):
         self.login_window = login_window
 
         # ================= CONTROLLER =================
-        self.controller = CustomerController(
-            self,
-            user,
-            login_window
-        )
+        self.controller = CustomerController(self,user,login_window)
 
         self.setWindowTitle("Khách hàng")
+
+    
         
